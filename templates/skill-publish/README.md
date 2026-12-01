@@ -35,8 +35,8 @@ repo-wide.
 - `mikrosag/skills/.github/workflows/ci.yml` and `deploy.yml` — wire the
   above together with `ci-common`'s `security-checks.yml` and
   `sca-scan.yml`. There is no CI notification (declined org-wide,
-  2026-08-10). A brand-new skill gets a GitHub Release carrying its `.skill`
-  (`scripts/new_skills_in_range.py`); that is the reminder that the API store
+  2026-08-10). Every skill without a published Release gets a GitHub Release carrying its `.skill`
+  (`scripts/unreleased_skills.py`, which compares the skills in the pushed commit with the Releases, so a failed deploy loses nothing); that is the reminder that the API store
   is *not* Claude.ai/Cowork's personal Skills settings, so getting a skill
   into chat is still a manual upload.
 
