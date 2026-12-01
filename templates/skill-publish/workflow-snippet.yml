@@ -50,5 +50,6 @@
 #           git config user.name "mikrosag-ci"; git config user.email "ci@mikrosag.co.za"
 #           git add scripts/.skill_ids.json && git commit -m "ci: update scripts/.skill_ids.json [skip ci]" && git push
 #         fi
-#     # A brand-new skill gets a GitHub Release with its .skill attached (fetch-depth: 2
-#     # on checkout so HEAD^1 exists); see mikrosag/skills deploy.yml "release any brand-new skill".
+#     # Every skill with no GitHub Release gets one with its .skill attached
+#     # (scripts/unreleased_skills.py compares the pushed commit with the published
+#     # Releases; no history depth needed); see mikrosag/skills deploy.yml.
