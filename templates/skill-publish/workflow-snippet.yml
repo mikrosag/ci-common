@@ -50,6 +50,7 @@
 #           git config user.name "mikrosag-ci"; git config user.email "ci@mikrosag.co.za"
 #           git add scripts/.skill_ids.json && git commit -m "ci: update scripts/.skill_ids.json [skip ci]" && git push
 #         fi
-#     # Every skill with no GitHub Release gets one with its .skill attached
-#     # (scripts/unreleased_skills.py compares the pushed commit with the published
+#     # Every skill with no GitHub Release gets one, with no file: it is the notice
+#     # that a new skill exists (it arrives through the marketplace;
+#     # scripts/unreleased_skills.py compares the pushed commit with the published
 #     # Releases; no history depth needed); see mikrosag/skills deploy.yml.

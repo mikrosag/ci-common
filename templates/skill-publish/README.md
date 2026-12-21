@@ -35,10 +35,10 @@ repo-wide.
 - `mikrosag/skills/.github/workflows/ci.yml` and `deploy.yml` — wire the
   above together with `ci-common`'s `security-checks.yml` and
   `sca-scan.yml`. There is no CI notification (declined org-wide,
-  2026-08-10). Every skill without a published Release gets a GitHub Release carrying its `.skill`
-  (`scripts/unreleased_skills.py`, which compares the skills in the pushed commit with the Releases, so a failed deploy loses nothing); that is the reminder that the API store
-  is *not* Claude.ai/Cowork's personal Skills settings, so getting a skill
-  into chat is still a manual upload.
+  2026-08-10). Every skill without a published Release gets a GitHub Release with no file
+  (`scripts/unreleased_skills.py`, which compares the skills in the pushed commit with the Releases, so a failed deploy loses nothing).
+  The Release is only the notice that a new skill exists. The API store is *not* the skills
+  that the claude.ai account loads: the account and each Mac get skills through the marketplace.
 
 ## What to change per-repo
 
@@ -54,9 +54,8 @@ repo-wide.
 
 ## What this template deliberately does NOT cover
 
-There's no supported API to push directly into Claude.ai/Cowork's personal
-Skills settings (checked September 2026 — platform.claude.com's Skills API
-docs describe it as workspace-scoped for API/`claude --print` use,
-explicitly separate from that chat UI). If that changes, this template (and
-`mikrosag/skills`) should get a real auto-upload step and this note should
-go away.
+The template builds no `.plugin` or `.skill` file for upload by hand. The claude.ai account loads plugins from
+the repo's marketplace with **Sync automatically** (checked 2026-12-21 against the Claude plugin docs), and
+Claude Code and Claude Desktop use the local marketplace with auto-update. A hand upload of the same
+skill would make it show twice. The Anthropic API Skill store is a separate, workspace-scoped store for
+API and `claude --print` use.
