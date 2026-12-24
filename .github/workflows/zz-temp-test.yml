@@ -1,0 +1,9 @@
+name: temp-test
+on:
+  push:
+    branches: [fix/cache-semgrep-install]
+permissions:
+  contents: read
+jobs:
+  security:
+    uses: ./.github/workflows/security-checks.yml
