@@ -24,6 +24,10 @@ on:
         default: "1.176.0"
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   # gitleaks and semgrep were two separate jobs until 2026-08-13. Both are pure
   # scans over the same checkout with no shared state, so splitting them bought

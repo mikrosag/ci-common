@@ -27,6 +27,10 @@ on:
         default: "0.15.20"
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   ruff:
     # Budget fallback (MIK-231): runs on the Mac when the caller repo sets

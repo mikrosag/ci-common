@@ -36,6 +36,10 @@ on:
         default: "48"
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   trivy:
     # `docker` label (MIK-235): only frans-mac-runner carries it. The second

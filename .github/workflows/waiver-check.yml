@@ -39,6 +39,10 @@ on:
         default: ""
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   waiver-check:
     # Budget fallback (MIK-231): runs on the Mac when the caller repo sets

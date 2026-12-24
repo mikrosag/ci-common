@@ -23,6 +23,10 @@ on:
         default: ""
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: [self-hosted, macOS]
