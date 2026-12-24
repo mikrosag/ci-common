@@ -9,6 +9,10 @@ on:
         default: "npx eslint ."
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   eslint:
     # ubuntu-latest ships node and npm, so this needs no pinned install --

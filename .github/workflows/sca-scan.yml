@@ -14,6 +14,10 @@ on:
         default: "15314940c10d26af9c6649f150b8a47c1262e8fc7e17b1d1029b0e479e8ed8a0"
         required: false
 
+# Least privilege for GITHUB_TOKEN. A job that needs more declares it itself.
+permissions:
+  contents: read
+
 jobs:
   osv-scanner:
     # FIRST JOB IN THE ORG ON A GITHUB-HOSTED RUNNER -- this is a deliberate,
