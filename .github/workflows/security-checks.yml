@@ -89,8 +89,6 @@ jobs:
 
       - name: Install pinned tools
         if: runner.os == 'Linux'
-        env:
-          SEMGREP_VERSION: ${{ inputs.semgrep-version }}
         run: |
           curl -sSfL -o /tmp/gitleaks.tar.gz \
             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
@@ -104,8 +102,44 @@ jobs:
           fi
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           chmod +x /tmp/gitleaks
-          python3 -m pip install --quiet "semgrep==${SEMGREP_VERSION}" pyyaml
           echo "GITLEAKS_BIN=/tmp/gitleaks" >> "$GITHUB_ENV"
+
+      # MIK-1095: the semgrep venv comes from the Actions cache. Only a run on
+      # main saves it, so a pull request never writes a cache that another run
+      # trusts, and never pays the upload time. A PR hits the cache in a repo
+      # that also runs this workflow on main (nightly); elsewhere it installs as
+      # before. The engine version check below still applies to a restored venv.
+      - name: Read the Python version for the cache key
+        id: python
+        if: runner.os == 'Linux'
+        run: echo "version=$(python3 -c 'import platform; print(platform.python_version())')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the semgrep venv
+        id: venv
+        if: runner.os == 'Linux'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/semgrep-venv
+          key: semgrep-venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.python.outputs.version }}-${{ inputs.semgrep-version }}
+
+      - name: Install semgrep
+        if: runner.os == 'Linux' && steps.venv.outputs.cache-hit != 'true'
+        env:
+          SEMGREP_VERSION: ${{ inputs.semgrep-version }}
+        run: |
+          python3 -m venv "$HOME/semgrep-venv"
+          "$HOME/semgrep-venv/bin/pip" install --quiet "semgrep==${SEMGREP_VERSION}" pyyaml
+
+      - name: Save the semgrep venv
+        if: runner.os == 'Linux' && steps.venv.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/semgrep-venv
+          key: ${{ steps.venv.outputs.cache-primary-key }}
+
+      - name: Put the semgrep venv on PATH
+        if: runner.os == 'Linux'
+        run: echo "$HOME/semgrep-venv/bin" >> "$GITHUB_PATH"
 
       - name: gitleaks
         id: gitleaks
