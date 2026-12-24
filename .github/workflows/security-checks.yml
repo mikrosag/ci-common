@@ -128,9 +128,9 @@ jobs:
           SEMGREP_VERSION: ${{ inputs.semgrep-version }}
         run: |
           # uv, not pip: most PRs in a repo with no run on main miss the cache.
-          python3 -m pip install --quiet "uv==0.11.0"
+          python3 -m pip install --quiet "uv==0.14.0"
           python3 -m uv venv --quiet "$HOME/semgrep-venv"
-          VIRTUAL_ENV="$HOME/semgrep-venv" python3 -m uv pip install --quiet --link-mode copy "semgrep==${SEMGREP_VERSION}" pyyaml
+          python3 -m uv pip install --quiet --python "$HOME/semgrep-venv/bin/python" --link-mode copy "semgrep==${SEMGREP_VERSION}" pyyaml
 
       - name: Save the semgrep venv
         if: runner.os == 'Linux' && steps.venv.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
