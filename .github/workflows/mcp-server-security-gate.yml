@@ -122,7 +122,7 @@ jobs:
   # still reports the MCP semgrep rules, the compose policy and the manifest
   # policy independently.
   rules-and-policy:
-    runs-on: [self-hosted, macOS]
+    runs-on: [self-hosted, macOS, mac-mini]
     timeout-minutes: 20
     # A Dependabot PR runs against Dependabot's separate secret store, which
     # never has CI_COMMON_READ_APP_ID/PRIVATE_KEY (those are repo secrets) --
@@ -250,7 +250,7 @@ jobs:
     # `docker` label (MIK-235): only frans-mac-runner carries it. The second
     # runner shares this Mac's OrbStack VM, image store and trivy DB, so Docker
     # work stays serialised on one runner while everything else runs on both.
-    runs-on: [self-hosted, macOS, docker]
+    runs-on: [self-hosted, macOS, docker, mac-mini]
     timeout-minutes: 20
     needs: [container-scan]
     steps:
@@ -341,7 +341,7 @@ jobs:
     # there was never a reason for it to occupy the Mac -- except when hosted
     # runners are refused over the spending limit (MIK-231), when the caller's
     # CI_RUNNER_FALLBACK=self-hosted moves it there. Private repos only.
-    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS","mac-mini"]') || 'ubuntu-latest' }}
     timeout-minutes: 20
     needs:
       [

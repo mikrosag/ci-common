@@ -56,7 +56,7 @@ jobs:
   review:
     # Hosted by default, like the other scan jobs; MIK-231 budget fallback to
     # the Mac only for private repos.
-    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS","mac-mini"]') || 'ubuntu-latest' }}
     timeout-minutes: 20
     permissions:
       contents: read

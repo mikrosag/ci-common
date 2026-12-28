@@ -79,7 +79,7 @@ jobs:
     # CI_RUNNER_FALLBACK=self-hosted. The private-repo guard matters most here:
     # this check exists for fork PRs to public repos, which must never reach
     # the Mac -- see security-checks.yml.
-    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS","mac-mini"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       # No checkout. This job reads the event payload and nothing from the

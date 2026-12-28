@@ -60,7 +60,7 @@ jobs:
     # cleared automatically by automation's ci_budget_fallback.py when GitHub
     # refuses hosted jobs over the spending limit. Never applies to a public
     # repo: a fork PR must not be able to reach the Mac.
-    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS","mac-mini"]') || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       GITLEAKS_VERSION: "8.30.1"
