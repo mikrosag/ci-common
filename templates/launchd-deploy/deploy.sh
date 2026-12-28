@@ -20,7 +20,13 @@ for plist in "$DEPLOY_DIR"/launchd/*.plist; do
   cp "$plist" "$target"
 
   launchctl bootout "gui/$UID_NUM/$label" 2>/dev/null || true
-  launchctl bootstrap "gui/$UID_NUM" "$target"
+  # bootout returns before launchd finishes the unload; an immediate bootstrap can
+  # fail with "5: Input/output error". Retry for a short time (MIK-1102).
+  for attempt in 1 2 3 4 5; do
+    launchctl bootstrap "gui/$UID_NUM" "$target" && break
+    [ "$attempt" = 5 ] && exit 1
+    sleep 2
+  done
   launchctl enable "gui/$UID_NUM/$label"
 
   echo "Deployed $label"
