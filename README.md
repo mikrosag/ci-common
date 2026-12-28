@@ -26,7 +26,7 @@ Shared CI/CD infrastructure for repos in the `mikrosag` org. There is one self-h
 ## Org-wide conventions (apply to every repo, not just this one)
 
 - **Branch protection:** `main` is PR-gated, no direct pushes. CI (`pull_request` trigger) must pass before merge. `deploy.yml` (`push` to `main` trigger) runs only after merge.
-- **Runner:** all repos `runs-on: [self-hosted, macOS]` — same physical runner serves the whole org via the default runner group.
+- **Runner:** each self-hosted job asks for `runs-on: [self-hosted, macOS, mac-mini]`. The `mac-mini` label keeps the job off the MacBook Pro runner of `homelab` (MIK-1119). The Mac Mini runners serve the whole org through the default runner group.
 - **Dynamic tests run against mocked externals, not live services.** Unit-test pure/parseable logic; mock network, email, browser, subprocess. See `automation/tests/` for worked examples.
 - **Nix is installed on the runner Mac but its profile script isn't auto-sourced in non-interactive shells.** Every `run:` step using `nix` must first do `echo "/nix/var/nix/profiles/default/bin" >> "$GITHUB_PATH"` (already handled inside `dynamic-tests-nix.yml` — only relevant if you're writing a new workflow that uses Nix directly).
 - **Nix flakes only see git-tracked/staged files.** New `flake.nix` or test files must be `git add`ed before `nix develop` works, even before committing.

@@ -5,7 +5,7 @@
 #   security:
 #     uses: mikrosag/ci-common/.github/workflows/security-checks.yml@main
 #   build-check:
-#     runs-on: [self-hosted, macOS]
+#     runs-on: [self-hosted, macOS, mac-mini]
 #     steps:
 #       - uses: actions/checkout@v4
 #       - run: docker compose build   # fail fast on a broken Dockerfile, no deploy yet
@@ -18,7 +18,7 @@
 #
 # jobs:
 #   deploy:
-#     runs-on: [self-hosted, macOS]
+#     runs-on: [self-hosted, macOS, mac-mini]
 #     steps:
 #       - uses: actions/checkout@v4
 #       - run: bash deploy/deploy.sh

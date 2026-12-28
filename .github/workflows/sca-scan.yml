@@ -42,7 +42,7 @@ jobs:
     #
     # Budget fallback (MIK-231): runs on the Mac when the caller repo sets
     # CI_RUNNER_FALLBACK=self-hosted. Private repos only -- see security-checks.yml.
-    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (vars.CI_RUNNER_FALLBACK == 'self-hosted' && github.event.repository.private) && fromJSON('["self-hosted","macOS","mac-mini"]') || 'ubuntu-latest' }}
     timeout-minutes: 20
     # Observability-only for now: osv-scanner's severity data is inconsistent across
     # ecosystems (mixed CVSS string formats, not always a clean numeric score), so
