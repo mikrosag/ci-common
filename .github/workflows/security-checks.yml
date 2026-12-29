@@ -11,7 +11,7 @@ on:
       semgrep-ruleset-hash:
         description: "Expected canonical hash of the fetched ruleset (rules sorted by id, then hashed -- NOT a hash of the raw bytes, see the sast job). The scan fails if the registry serves different rules."
         type: string
-        default: "96df349041beb087c004d618df6e8b5d8ceacbe1e0e960e6986a9ee19d9a1c27"
+        default: "4b32fb6c6849d5297464996d3abf71eae8010b0a0df0d6ee26bba40487d877e4"
         required: false
       semgrep-rule-count:
         description: "Expected number of rules in the ruleset. A cheap second signal that reads more usefully than a hash when it changes."
