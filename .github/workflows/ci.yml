@@ -75,7 +75,7 @@ jobs:
           /tmp/gitleaks version
           # semgrep pins exactly via pip, so the engine check below is satisfied
           # by construction here rather than by whatever brew last installed.
-          python3 -m pip install --quiet "semgrep==${SEMGREP_VERSION}" pyyaml
+          python3 -m pip install --quiet "semgrep==${SEMGREP_VERSION}" pyyaml==6.0.5
           semgrep --version
 
       - name: gitleaks
@@ -158,7 +158,7 @@ jobs:
 
       - name: Validate every workflow and dependabot config parses
         run: |
-          python3 -m pip install --quiet pyyaml
+          python3 -m pip install --quiet pyyaml==6.0.5
           fail=0
           for f in .github/workflows/*.yml .github/dependabot.yml; do
             if python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$f"; then
