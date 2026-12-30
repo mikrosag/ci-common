@@ -61,7 +61,7 @@ jobs:
         run: |
           # Install only if missing: the Mac fallback runner already has pyyaml,
           # and Homebrew's python refuses pip installs (PEP 668).
-          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet pyyaml
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet pyyaml==6.0.5
           python3 - <<'PY'
           import os, sys, datetime, yaml
 
